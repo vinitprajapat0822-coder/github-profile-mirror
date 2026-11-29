@@ -1,0 +1,28 @@
+name: Import prepared Next.js source
+on:
+  push:
+    branches: [main]
+    paths:
+      - project-source.tar.xz
+permissions:
+  contents: write
+jobs:
+  import-source:
+    if: "!contains(github.event.head_commit.message, '[source-import]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract application files
+        run: |
+          mkdir -p /tmp/imported-project
+          tar -xJf project-source.tar.xz -C /tmp/imported-project
+          cp -a /tmp/imported-project/github-profile-mirror/. .
+          rm -f project-source.tar.xz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Next.js app source [source-import]"
+          git push origin HEAD:main
