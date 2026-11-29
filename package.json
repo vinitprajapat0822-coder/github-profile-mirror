@@ -1,0 +1,46 @@
+{
+  "name": "github-profile-mirror",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.6.0",
+    "@molecule/app-habit-streak-card-react": "^3.0.0",
+    "@molecule/app-i18n": "^1.0.1",
+    "@molecule/app-react": "^3.0.0",
+    "@molecule/app-ui": "^1.2.0",
+    "@molecule/app-ui-react": "^3.0.0",
+    "@molecule/app-ui-tailwind": "^1.0.1",
+    "framer-motion": "^12.23.12",
+    "lucide-react": "^0.577.0",
+    "next": "16.4.6",
+    "react": "19.2.4",
+    "react-activity-heatmap": "^2.0.1",
+    "react-dom": "19.2.4",
+    "tailwind-merge": "^3.3.1",
+    "clsx": "^2.1.1",
+    "tailwindcss": "^4.3.5",
+    "cheerio": "1.1.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "16.4.6",
+    "shadcn": "^4.19.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "@eslint/eslintrc": "^3.3.1"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  }
+}

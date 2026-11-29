@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "@molecule/app-ui-tailwind/base.css";
+@source "../node_modules/@molecule/app-ui-tailwind/dist";
+
+@theme inline {
+  --color-background: #070b14;
+  --color-foreground: #f8fafc;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  background: #070b14;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #070b14;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #070b14;
+  color: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(190, 242, 100, 0.85);
+  color: #0f172a;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+.animated-gradient-text {
+  background-image: linear-gradient(100deg, #bef264 0%, #a5f3fc 28%, #c4b5fd 58%, #bef264 84%, #a5f3fc 100%);
+  font-weight: 650;
+  filter: drop-shadow(0 0 28px rgba(190, 242, 100, 0.11));
+}
+
+.spotlight-orb {
+  background: radial-gradient(circle, rgba(132, 204, 22, 0.14) 0%, rgba(99, 102, 241, 0.06) 38%, transparent 70%);
+  filter: blur(14px);
+}
+
+.spotlight-orb-alt {
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.14) 0%, rgba(14, 165, 233, 0.055) 42%, transparent 70%);
+}
+
+.meteor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  border-radius: 999px;
+  background: rgba(226, 232, 240, 0.9);
+  box-shadow: 0 0 0 1px rgba(226, 232, 240, 0.08), 0 0 12px 2px rgba(190, 242, 100, 0.25);
+  transform: rotate(215deg);
+  animation-name: meteor-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.meteor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 110px;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.75), transparent);
+}
+
+@keyframes meteor-fall {
+  0% { opacity: 0; transform: translate3d(0, -80px, 0) rotate(215deg); }
+  8% { opacity: 0.7; }
+  45% { opacity: 0.35; }
+  100% { opacity: 0; transform: translate3d(-360px, 500px, 0) rotate(215deg); }
+}
+
+.glowing-border-shell {
+  position: relative;
+  isolation: isolate;
+  padding: 1px;
+  overflow: hidden;
+  background: conic-gradient(from 180deg at 50% 50%, rgba(190, 242, 100, 0.06), rgba(129, 140, 248, 0.35), rgba(190, 242, 100, 0.42), rgba(129, 140, 248, 0.08), rgba(190, 242, 100, 0.06));
+}
+
+.glowing-border-shell::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40%;
+  opacity: 0.55;
+  background: conic-gradient(from 0deg, transparent 0 58%, rgba(190, 242, 100, 0.9) 66%, rgba(129, 140, 248, 0.8) 73%, transparent 82%);
+  animation: glow-rotate 9s linear infinite;
+}
+
+.glowing-border-content {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0d1423;
+}
+
+@keyframes glow-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.profile-hero-card {
+  border-radius: 27px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(10, 17, 31, 0.95));
+}
+
+.contribution-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 0.72rem);
+  grid-auto-columns: 0.72rem;
+  gap: 4px;
+  width: max-content;
+}
+
+.contribution-cell {
+  display: block;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 3px;
+  outline: 1px solid rgba(255, 255, 255, 0.025);
+  outline-offset: -1px;
+}
+
+.streak-card-light {
+  color: #0f172a;
+}
+
+.streak-card-light :is(p, span, h1, h2, h3, h4, h5, h6) {
+  text-shadow: none;
+}
+
+.streak-card-light > * {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
